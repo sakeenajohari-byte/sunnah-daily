@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunnah Daily - Arabic English Audio</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d5d3f">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+body{background:#fdf6e3;color:#333}
+header{background:#0d5d3f;color:white;padding:20px;text-align:center}
+header h1{font-size:22px}
+.search{padding:12px}
+.search input{width:100%;padding:12px;border-radius:12px;border:1px solid #ccc}
+.list{padding:12px;display:grid;gap:12px}
+.card{background:white;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.arab{font-size:22px;text-align:right;direction:rtl;color:#0d5d3f;font-weight:700;margin-bottom:8px}
+.trans{font-style:italic;color:#888;margin-bottom:4px}
+.eng{font-size:14px}
+.actions{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;padding:8px;border-radius:8px;border:none;cursor:pointer}
+.play{background:#0d5d3f;color:white}
+.copy{background:#eee}
+</style>
+</head>
+<body>
+<header><h1>📿 Sunnah Daily - 30 Duas</h1><p>Arabic | Transliteration | English</p></header>
+<div class="search"><input id="q" placeholder="Search dua... eg. bismillah, sleep" oninput="filter()"></div>
+<div class="list" id="list"></div>
+<script>
+const duas=[
+["الحمد لله","Alhamdu lillah","All praise is due to Allah"],
+["اللهم صل على محمد","Allahumma salli 'ala Muhammad","O Allah, send blessings upon Muhammad"],
+["الله أكبر","Allahu Akbar","Allah is the Greatest"],
+["سبحان الله","Subhan Allah","Glory be to Allah"],
+["اللهم إني أسألك علما نافعا","Allahumma inni as'aluka 'ilman nafi'an","O Allah, I ask You for beneficial knowledge"],
+["بسم الله","Bismillah","In the name of Allah"],
+["أستغفر الله","Astaghfirullah","I seek forgiveness from Allah"],
+["لا إله إلا الله","La ilaha illallah","There is no god but Allah"],
+["الحمد لله الذي أحيانا","Alhamdu lillahil ladzi ahyana","All praise for Allah who gave us life"],
+["باسمك اللهم أموت وأحيا","Bismika Allahumma amutu wa ahya","In Your name O Allah I die and live"],
+["سبحانك اللهم وبحمدك","Subhanaka Allahumma wa bihamdik","Glory be to You O Allah and praise"],
+["اللهم بارك لنا","Allahumma barik lana","O Allah bless us"],
+["رضيت بالله ربا","Raditu billahi Rabba","I am pleased with Allah as my Lord"],
+["حسبنا الله ونعم الوكيل","HasbunAllahu wa ni'mal wakeel","Allah is sufficient for us"],
+["لا حول ولا قوة إلا بالله","La hawla wa la quwwata illa billah","There is no power except with Allah"],
+["اللهم اجرني من النار","Allahumma ajirni min an-nar","O Allah protect me from the Fire"],
+["اللهم إني أسألك الجنة","Allahumma inni as'alukal jannah","O Allah I ask You for Paradise"],
+["يا مقلب القلوب","Ya Muqallibal qulub","O Turner of hearts, keep my heart firm"],
+["اللهم اهدني","Allahumma ihdini","O Allah guide me"],
+["اللهم ارزقني","Allahummar zuqni","O Allah provide for me"],
+["رب اغفر لي","Rabbighfir li","My Lord forgive me"],
+["رب ارحمهما","Rabbir hamhuma","My Lord have mercy on them"],
+["اللهم انك عفو","Allahumma innaka 'afuww","O Allah You are Most Forgiving"],
+["اللهم أعني على ذكرك","Allahumma a'inni 'ala dzikrik","O Allah help me to remember You"],
+["سبحان الله وبحمده","SubhanAllahi wa bihamdihi","Glory be to Allah and praise be to Him"],
+["سبحان الله العظيم","SubhanAllahil 'Azim","Glory be to Allah the Magnificent"],
+["الحمد لله على كل حال","Alhamdu lillahi 'ala kulli hal","All praise is for Allah in every condition"],
+["توكلت على الله","Tawakkaltu 'alallah","I put my trust in Allah"],
+["بسم الله توكلت على الله","Bismillah tawakkaltu 'alallah","In the name of Allah I trust in Allah"],
+["اللهم لا سهل إلا ما جعلته سهلا","Allahumma la sahla illa ma ja'altahu sahla","O Allah there is no ease except what You make easy"]
+];
+const list=document.getElementById('list');
+function render(arr){
+ list.innerHTML='';
+ arr.forEach(([ar,tr,en],i)=>{
+  list.innerHTML+=`<div class="card"><div class="arab">${ar}</div><div class="trans">${tr}</div><div class="eng">${en}</div><div class="actions"><button class="btn play" onclick="speak('${tr}')">🔊 Play</button><button class="btn copy" onclick="navigator.clipboard.writeText('${ar} - ${en}')">Copy</button></div></div>`;
+ });
+}
+function filter(){
+ const q=document.getElementById('q').value.toLowerCase();
+ render(duas.filter(d=>d.join(' ').toLowerCase().includes(q)));
+}
+function speak(t){const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';speechSynthesis.speak(u);}
+render(duas);
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
+</script>
+</body>
+</html>
